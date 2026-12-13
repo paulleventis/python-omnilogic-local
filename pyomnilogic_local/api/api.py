@@ -843,7 +843,8 @@ class OmniLogicAPI:
         parameter = ET.SubElement(parameters_element, "Parameter", name="Data", dataType="int")
         parameter.text = str(data)
         parameter = ET.SubElement(parameters_element, "Parameter", name="ActionID", dataType="int")
-        parameter.text = str(action_id)
+        # int() first: str() of a MessageType gives its name ("Set Spillover Cmd"), not its number.
+        parameter.text = str(int(action_id))
         parameter = ET.SubElement(parameters_element, "Parameter", name="StartTimeHours", dataType="int")
         parameter.text = str(start_time_hours)
         parameter = ET.SubElement(parameters_element, "Parameter", name="StartTimeMinutes", dataType="int")

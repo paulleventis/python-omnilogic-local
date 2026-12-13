@@ -168,7 +168,7 @@ class Schedule(OmniEquipment[MSPSchedule, None]):
         await self._api.async_edit_schedule(
             equipment_id=self.system_id,  # This is the schedule-system-id
             data=self.data,
-            action_id=self.event,
+            action_id=int(self.event),
             start_time_hours=self.start_hour,
             start_time_minutes=self.start_minute,
             end_time_hours=self.end_hour,
@@ -195,7 +195,7 @@ class Schedule(OmniEquipment[MSPSchedule, None]):
         await self._api.async_edit_schedule(
             equipment_id=self.system_id,  # This is the schedule-system-id
             data=self.data,
-            action_id=self.event,
+            action_id=int(self.event),
             start_time_hours=self.start_hour,
             start_time_minutes=self.start_minute,
             end_time_hours=self.end_hour,
