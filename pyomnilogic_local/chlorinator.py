@@ -396,7 +396,8 @@ class Chlorinator(OmniEquipment[MSPChlorinator, TelemetryChlorinator]):
         Note:
             This method uses the async_set_chlorinator_params API which requires
             all chlorinator configuration parameters. The current values from
-            mspconfig/telemetry are used for unchanged parameters.
+            mspconfig/telemetry are used for unchanged parameters, including the
+            on/off state (CfgState), so the chlorinator stays on or off as it was.
         """
         if self.bow_id is None or self.system_id is None:
             msg = "Cannot set timed percent: bow_id or system_id is None"
@@ -423,6 +424,7 @@ class Chlorinator(OmniEquipment[MSPChlorinator, TelemetryChlorinator]):
             sc_timeout=self.superchlor_timeout,
             bow_type=bow_type,
             orp_timeout=self.orp_timeout,
+            cfg_state=3 if self.is_on else 2,  # keep the on/off state: 3 would turn an off chlorinator on
         )
 
     @control_method
@@ -438,7 +440,8 @@ class Chlorinator(OmniEquipment[MSPChlorinator, TelemetryChlorinator]):
         Note:
             This method uses the async_set_chlorinator_params API which requires
             all chlorinator configuration parameters. The current values from
-            mspconfig/telemetry are used for unchanged parameters.
+            mspconfig/telemetry are used for unchanged parameters, including the
+            on/off state (CfgState), so the chlorinator stays on or off as it was.
         """
         if self.bow_id is None or self.system_id is None:
             msg = "Cannot set operating mode: bow_id or system_id is None"
@@ -475,4 +478,5 @@ class Chlorinator(OmniEquipment[MSPChlorinator, TelemetryChlorinator]):
             sc_timeout=self.superchlor_timeout,
             bow_type=bow_type,
             orp_timeout=self.orp_timeout,
+            cfg_state=3 if self.is_on else 2,  # keep the on/off state: 3 would turn an off chlorinator on
         )
